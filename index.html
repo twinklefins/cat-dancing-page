@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고양이 세상 🐱</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #f8c8d4, #fde68a, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #a0aec0;
+      font-size: 1.1rem;
+    }
+
+    /* ASCII 고양이 */
+    .ascii-section {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 30px 20px;
+    }
+
+    .ascii-cat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px 32px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .ascii-cat:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3);
+    }
+
+    .ascii-cat pre {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #fde68a;
+      font-family: monospace;
+    }
+
+    .ascii-cat .cat-name {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: #f8c8d4;
+      font-weight: bold;
+    }
+
+    /* 고양이 사실 카드 */
+    .facts-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .facts-section h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      color: #a5f3fc;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: rgba(255,255,255,0.06);
+      border-left: 4px solid;
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+
+    .fact-card:hover {
+      transform: scale(1.02);
+    }
+
+    .fact-card:nth-child(1) { border-color: #f472b6; }
+    .fact-card:nth-child(2) { border-color: #60a5fa; }
+    .fact-card:nth-child(3) { border-color: #34d399; }
+    .fact-card:nth-child(4) { border-color: #fbbf24; }
+    .fact-card:nth-child(5) { border-color: #a78bfa; }
+    .fact-card:nth-child(6) { border-color: #f87171; }
+
+    .fact-card .emoji {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .fact-card p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* 인터랙티브 고양이 */
+    .interactive-section {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .interactive-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: #a5f3fc;
+    }
+
+    .interactive-section .subtitle {
+      color: #a0aec0;
+      margin-bottom: 30px;
+    }
+
+    .big-cat {
+      font-size: 5rem;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.1s;
+      user-select: none;
+      filter: drop-shadow(0 0 20px rgba(255,200,100,0.5));
+    }
+
+    .big-cat:active {
+      transform: scale(0.9);
+    }
+
+    .meow-counter {
+      margin-top: 16px;
+      font-size: 1.2rem;
+      color: #fde68a;
+    }
+
+    .meow-bubble {
+      position: fixed;
+      font-size: 1.4rem;
+      color: #fde68a;
+      font-weight: bold;
+      pointer-events: none;
+      animation: floatUp 1.2s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+    }
+
+    /* 고양이 갤러리 (이모지) */
+    .gallery-section {
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .gallery-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #a5f3fc;
+    }
+
+    .emoji-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .emoji-tile {
+      font-size: 2.8rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .emoji-tile:hover {
+      transform: scale(1.3) rotate(5deg);
+      background: rgba(255,255,255,0.12);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a5568;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: #f472b6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐱 고양이 세상</h1>
+    <p>야옹이들과 함께하는 귀여운 공간</p>
+  </header>
+
+  <!-- ASCII 고양이들 -->
+  <div class="ascii-section">
+    <div class="ascii-cat">
+      <pre>
+ /\_____/\
+(  o   o  )
+(  =^.^=  )
+ (  |||  )
+  (_|||_)
+      </pre>
+      <div class="cat-name">클래식 냥이</div>
+    </div>
+    <div class="ascii-cat">
+      <pre>
+  |\      _,,,---,,_
+  /,`.-'`'    -.  ;-;;,_
+ |,4-  ) )-,_..;\ (  `'-'
+'---''(_/--'  `-'\_)
+      </pre>
+      <div class="cat-name">옆모습 냥이</div>
+    </div>
+    <div class="ascii-cat">
+      <pre>
+    /\   /\
+   (  o o  )
+   =( Y )=
+    )   (
+   (_)-(_)
+      </pre>
+      <div class="cat-name">동그란 냥이</div>
+    </div>
+  </div>
+
+  <!-- 고양이 사실들 -->
+  <div class="facts-section">
+    <h2>🐾 고양이에 관한 흥미로운 사실</h2>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="emoji">😴</div>
+        <p>고양이는 하루에 <strong>12~16시간</strong>을 잠을 잡니다. 평생의 2/3를 자는 셈이에요!</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">👂</div>
+        <p>고양이의 귀는 <strong>180도</strong> 회전이 가능하고, 인간보다 훨씬 넓은 주파수의 소리를 들을 수 있어요.</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🌙</div>
+        <p>고양이는 빛이 거의 없는 환경에서도 볼 수 있어요. 인간보다 <strong>6배</strong> 뛰어난 야간 시력을 가져요.</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">💬</div>
+        <p>"야옹" 소리는 <strong>새끼 고양이가 엄마에게</strong>, 또는 고양이가 사람에게 하는 특별한 의사소통이에요.</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🩹</div>
+        <p>고양이의 그루밍은 체온 조절, 혈액순환 촉진, 스트레스 해소 등 <strong>건강 유지</strong>에 매우 중요해요.</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🧲</div>
+        <p>고양이는 떨어질 때 <strong>몸을 회전</strong>시켜 발로 착지하는 능력을 타고납니다. 이를 "우회 반사"라 해요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인터랙티브 고양이 -->
+  <div class="interactive-section">
+    <h2>🎮 고양이를 클릭해보세요!</h2>
+    <p class="subtitle">클릭할수록 야옹이가 반응해요</p>
+    <div class="big-cat" id="clickCat" onclick="meow(event)">🐱</div>
+    <div class="meow-counter" id="counter">아직 클릭 안 했어요 😿</div>
+  </div>
+
+  <!-- 이모지 갤러리 -->
+  <div class="gallery-section">
+    <h2>😸 고양이 이모지 컬렉션</h2>
+    <div class="emoji-gallery">
+      <div class="emoji-tile">😺</div>
+      <div class="emoji-tile">😸</div>
+      <div class="emoji-tile">😹</div>
+      <div class="emoji-tile">😻</div>
+      <div class="emoji-tile">😼</div>
+      <div class="emoji-tile">😽</div>
+      <div class="emoji-tile">🙀</div>
+      <div class="emoji-tile">😿</div>
+      <div class="emoji-tile">😾</div>
+      <div class="emoji-tile">🐱</div>
+      <div class="emoji-tile">🐈</div>
+      <div class="emoji-tile">🐈‍⬛</div>
+      <div class="emoji-tile">🐾</div>
+      <div class="emoji-tile">🧶</div>
+      <div class="emoji-tile">🐟</div>
+    </div>
+  </div>
+
+  <footer>
+    만든이: <span>냥집사</span> &nbsp;|&nbsp; 세상의 모든 고양이에게 <span>♥</span>
+  </footer>
+
+  <script>
+    let clickCount = 0;
+    const meows = ['야옹~', 'Meow!', '냥!', '냐옹!', '뮤~', '그르릉...', '야~옹', '냥냥!'];
+    const cats = ['🐱', '😺', '😸', '😹', '😻', '😼'];
+
+    function meow(e) {
+      clickCount++;
+
+      const counter = document.getElementById('counter');
+      const catEl = document.getElementById('clickCat');
+
+      // 고양이 이모지 랜덤 변경
+      catEl.textContent = cats[clickCount % cats.length];
+
+      // 카운터 업데이트
+      if (clickCount === 1) {
+        counter.textContent = '야옹! 1번 쓰다듬었어요 😺';
+      } else if (clickCount < 5) {
+        counter.textContent = `${clickCount}번 쓰다듬었어요 😸`;
+      } else if (clickCount < 10) {
+        counter.textContent = `${clickCount}번이나 쓰다듬었어요! 그르릉~ 😻`;
+      } else if (clickCount < 20) {
+        counter.textContent = `${clickCount}번! 너무 좋아요!! 냐옹!! 😹`;
+      } else {
+        counter.textContent = `${clickCount}번째 쓰다듬기 🎉 완전 냥집사네요!`;
+      }
+
+      // 말풍선 효과
+      const bubble = document.createElement('div');
+      bubble.className = 'meow-bubble';
+      bubble.textContent = meows[Math.floor(Math.random() * meows.length)];
+      bubble.style.left = (e.clientX - 30) + 'px';
+      bubble.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(bubble);
+
+      setTimeout(() => bubble.remove(), 1200);
+    }
+  </script>
+
+</body>
+</html>
